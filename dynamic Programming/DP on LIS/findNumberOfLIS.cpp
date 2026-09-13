@@ -1,0 +1,44 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int findNumberOfLIS(vector<int>& nums) {
+        int n = nums.size();
+
+        vector<int> dp(n, 1), cnt(n, 1);
+        int maxi = 1;
+        
+        for(int i = 0; i < n; i++){
+            for(int prev = 0; prev < i; prev++){
+                if(nums[i] > nums[prev] && dp[i] < dp[prev] + 1){
+                    dp[i] = dp[prev] + 1;
+                    cnt[i] = cnt[prev];
+                }
+                else if(nums[i] > nums[prev] && dp[i] == dp[prev] + 1){
+                    cnt[i] += cnt[prev];
+                }
+            }
+            maxi = max(maxi, dp[i]);
+        }
+
+        int nos = 0;
+        for(int i = 0; i < n; i++){
+            if(dp[i] == maxi){
+                nos += cnt[i];
+            }
+        }
+
+        return nos;
+    }
+};
+
+int main() {
+    // ✅ Ready-made input:
+    vector<int> nums = {1, 3, 5, 4, 7};
+
+    Solution obj;
+    cout << obj.findNumberOfLIS(nums) << endl;
+
+    return 0;
+}

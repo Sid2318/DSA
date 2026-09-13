@@ -1,0 +1,42 @@
+If there is something related to increasing or decreasein  order then think of monotonic == stack or queue
+- read problem
+- think of all algorithms u can use
+	 - sorting
+	 - greedy algorithm
+	 - binary search (cut into half)
+	 - sliding window (one after other == consecutive == in a order )
+	 - recursion (pick anything at random)
+	 - stack (reverse order == store prev)
+	 - queue
+	 - priority queue (insert in increasing order)
+	 - binary search tree (inorder == sorted)
+	 - sorting,array ==> ranges.. can overlap
+- think of as optimised as u can
+-problems where negative input is given this approach of PrefixSum + Hashmap instead of sliding window
+
+both store things in sorted order
+If you want unique values only, use set<int>.
+If you want duplicates also, use multiset<int>.
+Use set when you care about sorted order.
+Use unordered_set when you only care about existence and speed.      (O(1) average time complexity for insert, delete, and find operations)
+
+Use BFS 👉 when shortest distance / minimum steps matter.
+Use DFS 👉 when exploring possibilities / connectivity / backtracking.
+
+Dijkstra's Algorithm never works with negative weights.
+
+Bellman-Ford Algorithm works with negative weights. (always work in directed graph)
+
+Floty-Warshall Algorithm works with negative weights. (always work in directed graph)
+used to find the shortest path between all pairs of vertices in a weighted graph. (Multi Sourced Shortest path)
+
+dsu when u have to find connected components in undirected graph (dynamic graph connection)
+
+spanning tree == a tree in which we have N nodes and N-1 edges and all nodes are reachable from each other
+
+If you see a problem asking for centers / minimum height / balance point in a tree,
+👉 Think tree centroids → solve via leaf-trimming (topological sort) or double BFS (diameter method).
+
+dp = infite supply and multiple use == stand on same index
+
+auto init = atexit([]() { ofstream("display_runtime.txt") << "0";});

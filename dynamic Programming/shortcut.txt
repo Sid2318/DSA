@@ -1,0 +1,12 @@
+1. Try to represent the problem in terms of index
+2. Do all possible stuffs on that index according to problem
+3. Count ways ==> Sum of all stuffs
+4. Minimunm ways ==> minimum of all (same for maximum)
+
+LIS
+when number of lis == dp + cnt
+when print lis == dp + hash
+
+thamb rule
+if memo is 0 to n
+then tab is n to 0 
